@@ -58,21 +58,33 @@ body {
 .page-header {
   display: flex;
   padding: 0 70px;
-}
-
-.page-header :focus {
-  outline: none;
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
 }
 
 .header-logo {
   margin-right: 30px;
-  margin-bottom: -6px;
+  height: 64px;
+  width: 138px;
+}
+
+.header-logo:hover {
+  opacity: 0.8;
+}
+
+.header-logo:focus-visible {
+  opacity: 0.8;
+}
+
+.header-logo:active {
+  opacity: 0.4;
 }
 
 .page-header-logo {
   display: block;
   width: 140px;
-  position: relative;
+  height: 70px;
 }
 
 .navigation {
@@ -89,6 +101,10 @@ body {
   padding: 0;
 }
 
+.navigation-item {
+  min-height: 64px;
+}
+
 .navigation-link {
   font-size: 20px;
   font-weight: 700;
@@ -101,13 +117,43 @@ body {
   padding: 20px 16px;
 }
 
+.navigation-link:hover {
+  color: #756157;
+}
+
+.navigation-link:focus-visible {
+  color: #756157;
+}
+
+.navigation-link:active {
+  color: #d6d0cd;
+}
+
+.navigation-link[aria-current="page"] {
+  position: relative;
+}
+
+.navigation-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: -1px;
+  left: 16px;
+  height: 2px;
+  background-color: #756257;
+}
+
 .navigation-user-list {
   display: flex;
   flex-wrap: wrap;
-  max-width: 312px;
+  max-width: 176px;
   margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
+}
+
+.navigation-user-item {
+  min-height: 64px;
 }
 
 .navigation-user-link {
@@ -117,19 +163,29 @@ body {
   text-decoration: none;
   color: inherit;
 
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   width: 44px;
   height: 64px;
   padding: 0;
 }
 
+.navigation-user-link:hover {
+  opacity: 0.6;
+}
+
+.navigation-user-link:focus-visible {
+  opacity: 0.6;
+}
+
+.navigation-user-link:active {
+  opacity: 0.4;
+}
+
 .navigation-user-icon {
   display: block;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .favorites-badge {
@@ -140,12 +196,17 @@ body {
   color: #ffffff;
   background-color: #7db54f;
 
-  padding: 5px 5px 5px 4px;
-  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
   position: absolute;
   z-index: 1;
   top: 11px;
-  right: 4px;
+  right: 3px;
 }
 
 .header-button {
@@ -160,7 +221,7 @@ body {
   min-width: 160px;
   margin-left: 20px;
   border-radius: 4px;
-  padding: 8px 0;
+  padding: 8px;
   text-align: center;
   align-self: center;
 }
@@ -174,6 +235,7 @@ body {
 }
 
 .header-button:active {
+  background-color: #756157;
   color: rgba(255, 255, 255, 0.3);
 }
 
@@ -191,6 +253,20 @@ body {
   background-color: #354751;
 
   padding: 51px 0 82px;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 57px;
+  background-image: url("../images/icons/hero-divider.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: calc(100% + 2px) auto;
 }
 
 .hero-image {
@@ -200,7 +276,7 @@ body {
 
 /* Блок преимуществ */
 .advantages-intro {
-  padding: 69px 0;
+  padding-top: 69px;
 }
 
 .advantages-slogan {
@@ -220,7 +296,7 @@ body {
   text-align: center;
   color: #333333;
 
-  margin: 0 auto;
+  margin: 0 auto 90px;
 }
 
 .advantages-list {
@@ -230,6 +306,7 @@ body {
 
   display: grid;
   grid-template-columns: repeat(3, 400px);
+  grid-auto-rows: minmax(385px, auto);
 }
 
 .advantages-item {
@@ -275,8 +352,20 @@ body {
   text-transform: uppercase;
 
   margin: 0 auto;
-  padding-bottom: 30px;
   width: 175px;
+}
+
+.advantages-item-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 30px auto;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.advantages-item-with-image .advantages-item-title::after {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .advantages-item-description {
@@ -285,7 +374,6 @@ body {
   text-align: center;
   color: #333333;
   margin: 0;
-  padding-top: 30px;
 }
 
 .advantages-item-with-image .advantages-item-title {
@@ -302,7 +390,7 @@ body {
 .advantages-image {
   display: block;
   max-width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -338,7 +426,8 @@ body {
 
 .recommendations-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 400px);
+  grid-template-rows: minmax(385px, auto);
   margin: 0;
   padding: 0;
 }
@@ -362,11 +451,45 @@ body {
   line-height: 28px;
   text-transform: uppercase;
   text-align: center;
+  margin: 0 0 30px;
+}
+
+.recommendations-item-title::before {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 72px;
+  margin: 0 auto 30px;
+
+  background-color: #83b3d3;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.recommendations-item-housing .recommendations-item-title::before {
+  mask-image: url("../images/icons/housing.svg");
+  -webkit-mask-image: url("../images/icons/housing.svg");
+}
+
+.recommendations-item-food .recommendations-item-title::before {
+  mask-image: url("../images/icons/food.svg");
+  -webkit-mask-image: url("../images/icons/food.svg");
+}
+
+.recommendations-item-souvenirs .recommendations-item-title::before {
+  mask-image: url("../images/icons/souvenirs.svg");
+  -webkit-mask-image: url("../images/icons/souvenirs.svg");
 }
 
 .recommendations-item-description {
   color: #333333;
   text-align: center;
+  margin: 0;
 }
 
 /* Блок с поиском гостиниц и подпиской */
@@ -374,6 +497,7 @@ body {
   text-align: center;
   padding: 96px 304px;
 }
+
 .search-title {
   font-size: 30px;
   font-weight: 700;
@@ -388,7 +512,7 @@ body {
   line-height: 26px;
   color: #333333;
 
-  margin: 0;
+  margin: 0 auto;
 }
 
 .search-button {
@@ -413,11 +537,17 @@ body {
 
 .search-button:focus-visible {
   background-color: #615048;
-  outline: none;
 }
 
 .search-button:active {
+  background-color: #756157;
   color: rgba(255, 255, 255, 0.3);
+}
+
+.search-button:disabled {
+  background-color: #e5e5e5;
+  color: #ffffff;
+  cursor: default;
 }
 
 /* --подписка-- */
@@ -447,7 +577,8 @@ body {
   font-size: 22px;
   line-height: 26px;
   color: #333333;
-  margin: 0;
+  margin: 0 auto;
+  width: 475px;
 }
 
 .subscribe-with-background .subscribe-description {
@@ -472,8 +603,25 @@ body {
   flex-grow: 1;
 }
 
+.subscribe-field:hover {
+  background-color: #e5e5e5;
+}
+
 .subscribe-field:focus-visible {
+  background-color: #e5e5e5;
+  border: 2px solid #82b3d3;
   outline: none;
+}
+
+.subscribe-field::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.subscribe-field:disabled {
+  border: none;
+  color: rgba(0, 0, 0, 0.3);
+  background-color: #ffffff;
 }
 
 .subscribe-button {
@@ -499,11 +647,17 @@ body {
 
 .subscribe-button:focus-visible {
   background-color: #68a2ca;
-  outline: none;
 }
 
 .subscribe-button:active {
+  background-color: #68a2ca;
   color: rgba(255, 255, 255, 0.3);
+}
+
+.subscribe-button:disabled {
+  background-color: #e5e5e5;
+  color: #ffffff;
+  cursor: default;
 }
 
 /* Подвал */
@@ -529,8 +683,9 @@ body {
   color: #83b3d3;
   text-decoration: none;
 
-  position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 47px;
   height: 40px;
   padding: 0 10px;
@@ -548,11 +703,38 @@ body {
   color: #d2e4f0;
 }
 
-.socials-link-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.page-footer-socials-link::before {
+  content: "";
+  display: block;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.social-link-vkontakte::before {
+  width: 24px;
+  height: 14px;
+  mask-image: url("../images/icons/vkontakte.svg");
+  -webkit-mask-image: url("../images/icons/vkontakte.svg");
+}
+
+.social-link-telegram::before {
+  width: 18px;
+  height: 16px;
+  mask-image: url("../images/icons/telegram.svg");
+  -webkit-mask-image: url("../images/icons/telegram.svg");
+}
+
+.social-link-youtube::before {
+  width: 22px;
+  height: 17px;
+  mask-image: url("../images/icons/youtube.svg");
+  -webkit-mask-image: url("../images/icons/youtube.svg");
 }
 
 .page-footer-phone {
@@ -572,7 +754,6 @@ body {
 
 .page-footer-phone:focus-visible {
   color: #756157;
-  outline: none;
 }
 
 .page-footer-phone:active {
@@ -580,12 +761,23 @@ body {
 }
 
 .page-footer-copyright {
+  display: block;
   width: 115px;
+  height: 33px;
   color: inherit;
   text-decoration: none;
+}
 
-  position: relative;
+.page-footer-copyright::before {
+  content: "";
   display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask-image: url("../images/icons/html-academy-logo.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
 }
 
 .page-footer-copyright:hover {
@@ -594,18 +786,10 @@ body {
 
 .page-footer-copyright:focus-visible {
   color: #756157;
-  outline: none;
 }
 
 .page-footer-copyright:active {
   color: #d6d0cd;
-}
-
-.footer-copyright-logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 /* ------------ */
@@ -634,14 +818,33 @@ body {
 }
 
 /* Хлебные крошки */
-.breadcrumbs {
+.breadcrumbs-list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  list-style: none;
-
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.breadcrumbs-item:not(:last-child)::after {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 10px;
+  background-color: currentColor;
+  mask: url("../images/icons/breadcrumbs-arrow.svg") no-repeat center / contain;
+
+  -webkit-mask: url("../images/icons/breadcrumbs-arrow.svg") no-repeat center /
+    contain;
 }
 
 .breadcrumbs-link {
@@ -649,6 +852,43 @@ body {
   line-height: 21px;
   text-decoration: none;
   color: #ffffff;
+}
+
+.breadcrumbs-link[aria-current="page"] {
+  pointer-events: none;
+}
+
+.breadcrumbs-link:hover {
+  opacity: 0.6;
+}
+
+.breadcrumbs-link:focus-visible {
+  opacity: 0.8;
+}
+
+.breadcrumbs-link:active {
+  opacity: 0.3;
+}
+
+.breadcrumbs-link[aria-current="page"] {
+  pointer-events: none;
+}
+
+.breadcrumbs-link-home::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 15px;
+  background-color: currentColor;
+  mask-image: url("../images/icons/breadcrumbs-icon.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-image: url("../images/icons/breadcrumbs-icon.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
 }
 
 /* Фильтр гостиниц */
@@ -693,7 +933,85 @@ body {
   font-size: 18px;
   line-height: 23px;
   color: #ffffff;
+
+  display: block;
+  position: relative;
+  padding-left: 36px;
 }
+
+.control:hover {
+  opacity: 0.6;
+}
+
+.control:active {
+  opacity: 0.3;
+}
+
+.control-input {
+  margin: 0;
+}
+
+/* Checkbox */
+
+.control-mark-checkbox {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.control-input:focus-visible + .control-mark-checkbox {
+  border-radius: 4px;
+  outline: 3px solid #83b3d3;
+}
+
+.control-input:checked + .control-mark-checkbox {
+  background-image: none;
+  position: absolute;
+}
+
+.control-input:checked + .control-mark-checkbox::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 5px 0;
+  background-color: #3f5e72;
+  mask: url("../images/icons/checkbox-check.svg") no-repeat center;
+  mask-size: 13px 10px;
+
+  -webkit-mask: url("../images/icons/checkbox-check.svg") no-repeat center;
+  -webkit-mask-size: 13px 10px;
+}
+
+/* Radio */
+.control-mark-radio {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+.control-input:focus-visible + .control-mark-radio {
+  outline: 3px solid #83b3d3;
+}
+
+.control-input:checked + .control-mark-radio::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+
+  background-color: #3f5e72;
+  border-radius: 50%;
+}
+/* Ползунок фильтра */
 
 .hotels-filter-price-range {
   display: flex;
@@ -728,6 +1046,23 @@ body {
 
   padding: 12px 20px;
   width: 143px;
+  appearance: textfield;
+}
+
+.range-control-input::-webkit-outer-spin-button,
+.range-control-input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.range-control-input:hover {
+  background-color: #e6e6e6;
+}
+
+.range-control-input:focus-visible {
+  background-color: #e6e6e6;
+  border: 3px solid #83b3d3;
+  outline: none;
 }
 
 .control-input-from {
@@ -738,12 +1073,64 @@ body {
   border-radius: 0 4px 4px 0;
 }
 
+.hotels-filter-price-scale {
+  position: relative;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.hotels-filter-price-bar {
+  position: absolute;
+  height: 4px;
+  background-color: #ffffff;
+}
+
+.price-range-toggle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.price-range-toggle:hover {
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+
+.price-range-toggle:focus-visible {
+  border-radius: 5px;
+  border: 3px solid #83b3d3;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.price-range-toggle:active {
+  border-radius: 5px;
+  border: 2px solid #83b3d3;
+  box-shadow: 0 7px 15px 0 rgba(0, 0, 0, 0.4);
+}
+
+.price-range-toggle-min {
+  top: -8px;
+  left: 0;
+}
+
+.price-range-toggle-max {
+  top: -8px;
+  right: 0;
+}
+
+/* Кнопки фильтра */
+
 .hotels-filter-buttons {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 32px;
+  margin-top: 56px;
 }
 
 .hotels-filter-apply-button {
@@ -762,6 +1149,23 @@ body {
   cursor: pointer;
 }
 
+.hotels-filter-apply-button:hover {
+  background-color: #68a2ca;
+}
+
+.hotels-filter-apply-button:focus-visible {
+  background-color: #68a2ca;
+}
+
+.hotels-filter-apply-button:active {
+  background-color: #68a2ca;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.hotels-filter-apply-button:disabled {
+  background-color: #ffffff;
+}
+
 .hotels-filter-reset-button {
   font-family: inherit;
   font-size: 16px;
@@ -775,6 +1179,24 @@ body {
   width: 100%;
   padding: 8px 50px;
   cursor: pointer;
+}
+
+.hotels-filter-reset-button:hover {
+  opacity: 0.6;
+}
+
+.hotels-filter-reset-button:focus-visible {
+  border: 3px solid #83b3d3;
+  border-radius: 4px;
+  outline: none;
+}
+
+.hotels-filter-reset-button:active {
+  opacity: 0.3;
+}
+
+.hotels-filter-reset-button:disabled {
+  opacity: 0.1;
 }
 
 /* Сортировка каталога гостиниц */
@@ -809,12 +1231,33 @@ body {
   background-color: #ffffff;
 
   margin: 0;
-  padding: 14px 20px;
+  padding: 14px 40px 14px 20px;
   border-radius: 4px;
   border: 2px solid #e5e5e5;
   width: 292px;
   flex-shrink: 0;
   cursor: pointer;
+
+  appearance: none;
+  background-image: url("../images/icons/control-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+}
+
+.select-control:hover {
+  border: 2px solid #68a2ca;
+}
+
+.select-control:focus-visible {
+  border: 2px solid #68a2ca;
+  outline: none;
+}
+
+.select-control:disabled {
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  color: rgba(0, 0, 0, 0.3);
+  filter: opacity(0.3);
+  cursor: default;
 }
 
 .view-buttons-list {
@@ -842,6 +1285,23 @@ body {
   border: 2px solid #e5e5e5;
 }
 
+.view-button[aria-current="page"] {
+  border-color: #000000;
+}
+
+.view-button:hover {
+  border: 2px solid #000000;
+}
+
+.view-button:focus-visible {
+  border: 2px solid #68a2ca;
+  outline: none;
+}
+
+.view-button:active {
+  border: 2px solid #000000;
+}
+
 .view-button-icon {
   display: block;
   position: absolute;
@@ -859,6 +1319,7 @@ body {
   list-style: none;
   margin: 0;
   padding: 0 0 40px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .hotel-card {
@@ -876,6 +1337,18 @@ body {
 
 .hotel-card-image-link {
   grid-column: 1 / -1;
+}
+
+.hotel-card-image-link:hover {
+  opacity: 0.8;
+}
+
+.hotel-card-image-link:focus-visible {
+  opacity: 0.6;
+}
+
+.hotel-card-image-link:active {
+  opacity: 0.4;
 }
 
 .hotel-card-image {
@@ -896,6 +1369,18 @@ body {
   line-height: 28px;
   text-decoration: none;
   color: #000000;
+}
+
+.hotel-card-title-link:hover {
+  color: #756157;
+}
+
+.hotel-card-title-link:focus-visible {
+  color: #756157;
+}
+
+.hotel-card-title-link:active {
+  color: #d6d0cd;
 }
 
 .hotel-card-type {
@@ -931,6 +1416,23 @@ body {
   border-radius: 4px;
 }
 
+.hotel-card-details-button:hover {
+  background-color: #615048;
+}
+
+.hotel-card-details-button:focus-visible {
+  background-color: #615048;
+}
+
+.hotel-card-details-button:active {
+  background-color: #756157;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.hotel-card-details-button:disabled {
+  background-color: #ffffff;
+}
+
 .hotel-card-favorite-button {
   font-family: inherit;
   font-size: 16px;
@@ -947,8 +1449,71 @@ body {
   cursor: pointer;
 }
 
+.hotel-card-favorite-button:hover {
+  background-color: #68a2ca;
+}
+
+.hotel-card-favorite-button:focus-visible {
+  background-color: #68a2ca;
+}
+
+.hotel-card-favorite-button:active {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.hotel-card-favorite-button:disabled {
+  background-color: #ffffff;
+}
+
 .favorite-button-active {
   background-color: #7db54f;
+}
+
+.favorite-button-active:hover {
+  background-color: #6c9e42;
+}
+
+.favorite-button-active:focus-visible {
+  background-color: #6c9e42;
+}
+
+.favorite-button-active:active {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.favorite-button-active:disabled {
+  background-color: #ffffff;
+}
+
+.hotel-card-stars {
+  height: 17px;
+  margin: 0;
+  background-color: #83b3d3;
+
+  mask-image: url("../images/icons/hotel-star.svg");
+  mask-repeat: space;
+  -webkit-mask-image: url("../images/icons/hotel-star.svg");
+  -webkit-mask-repeat: space;
+}
+
+.hotel-stars-1 {
+  width: 21px;
+}
+
+.hotel-stars-2 {
+  width: calc(2 * 21px);
+}
+
+.hotel-stars-3 {
+  width: calc(3 * 21px);
+}
+
+.hotel-stars-4 {
+  width: calc(4 * 21px);
+}
+
+.hotel-stars-5 {
+  width: calc(5 * 21px);
 }
 
 .hotel-card-rating-value {
@@ -1000,6 +1565,18 @@ body {
 .pagination-link[aria-current="page"] {
   color: #000000;
   background-color: #f2f2f2;
+}
+
+.pagination-link[href]:hover {
+  background-color: #68a2ca;
+}
+
+.pagination-link[href]:focus-visible {
+  background-color: #68a2ca;
+}
+
+.pagination-link[href]:active {
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .pagination-ellipsis {
