@@ -66,7 +66,7 @@
                 </a>
               </li>
               <li class="breadcrumbs-item">
-                <a class="breadcrumbs-link" href="#" aria-current="page">Гостиницы</a>
+                <a class="breadcrumbs-link" href="#" aria-current="page" tabindex="-1">Гостиницы</a>
               </li>
             </ol>
           </header>
@@ -104,21 +104,24 @@
                 <ul class="hotels-filter-list">
                   <li class="hotels-filter-item">
                     <label class="control" for="hotel">
-                      <input class="visually-hidden control-input" type="radio" id="hotel" name="lodging-type" value="hotel" checked>
+                      <input class="visually-hidden control-input" type="radio" id="hotel" name="lodging-type"
+                        value="hotel" checked>
                       <span class="control-mark-radio"></span>
                       Гостиница
                     </label>
                   </li>
                   <li class="hotels-filter-item">
                     <label class="control" for="motel">
-                      <input class="visually-hidden control-input" type="radio" id="motel" name="lodging-type" value="motel">
+                      <input class="visually-hidden control-input" type="radio" id="motel" name="lodging-type"
+                        value="motel">
                       <span class="control-mark-radio"></span>
                       Мотель
                     </label>
                   </li>
                   <li class="hotels-filter-item">
                     <label class="control" for="apartments">
-                      <input class="visually-hidden control-input" type="radio" id="apartments" name="lodging-type" value="apartments">
+                      <input class="visually-hidden control-input" type="radio" id="apartments" name="lodging-type"
+                        value="apartments">
                       <span class="control-mark-radio"></span>
                       Апартаменты
                     </label>
@@ -163,8 +166,7 @@
         <section class="hotels-catalog" data-test="catalog">
           <h2 class="visually-hidden">Результаты поиска</h2>
           <div class="hotels-catalog-controls">
-            <p class="hotels-catalog-title">
-              Найдено гостиниц: <span>38</span></p>
+            <p class="hotels-catalog-title">Найдено гостиниц: <span>38</span></p>
             <select class="select-control" aria-label="Сортировка">
               <option value="popular">Популярные</option>
               <option value="cheap" selected>Сначала дешевые</option>
@@ -219,9 +221,7 @@
               <p class="hotel-card-stars hotel-stars-4">
                 <span class="visually-hidden">4 звезды</span>
               </p>
-              <p class="hotel-card-rating-value">
-                Рейтинг: <span>8,5</span>
-              </p>
+              <p class="hotel-card-rating-value">Рейтинг: <span>8,5</span></p>
             </li>
 
             <li class="hotel-card">
@@ -239,9 +239,7 @@
               <p class="hotel-card-stars hotel-stars-4">
                 <span class="visually-hidden">4 звезды</span>
               </p>
-              <p class="hotel-card-rating-value">
-                Рейтинг: <span>9,2</span>
-              </p>
+              <p class="hotel-card-rating-value">Рейтинг: <span>9,2</span></p>
             </li>
 
             <li class="hotel-card">
@@ -259,9 +257,7 @@
               <p class="hotel-card-stars hotel-stars-3">
                 <span class="visually-hidden">3 звезды</span>
               </p>
-              <p class="hotel-card-rating-value">
-                Рейтинг: <span>6,9</span>
-              </p>
+              <p class="hotel-card-rating-value">Рейтинг: <span>6,9</span></p>
             </li>
 
             <li class="hotel-card">
@@ -279,9 +275,7 @@
               <p class="hotel-card-stars hotel-stars-2">
                 <span class="visually-hidden">2 звезды</span>
               </p>
-              <p class="hotel-card-rating-value">
-                Рейтинг: <span>5,0</span>
-              </p>
+              <p class="hotel-card-rating-value">Рейтинг: <span>5,0</span></p>
             </li>
           </ul>
 
@@ -311,9 +305,7 @@
           <h2 class="subscribe-title">Подпишитесь на рассылку</h2>
           <p class="subscribe-description">Только полезная информация и никакого спама, честное бойскаутское!</p>
           <form class="subscribe-form" action="https://echo.htmlacademy.ru/" method="post">
-            <label class="visually-hidden" for="user-email">
-              Ваш e-mail
-            </label>
+            <label class="visually-hidden" for="user-email">Ваш e-mail</label>
             <input class="subscribe-field" type="email" name="user-email" id="user-email" placeholder="Ваш e-mail"
               required>
             <button class="subscribe-button" type="submit">Подписаться</button>
