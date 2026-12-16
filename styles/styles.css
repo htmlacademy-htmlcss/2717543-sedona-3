@@ -23,6 +23,7 @@ body {
   background-color: #f2f2f2;
 
   margin: 0;
+  min-width: 1200px;
 }
 
 .page-container {
@@ -92,11 +93,13 @@ body {
 .navigation {
   display: flex;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .navigation-list {
   display: flex;
   flex-wrap: wrap;
+  min-width: 0;
   max-width: 440px;
   list-style: none;
   margin: 0;
@@ -105,6 +108,8 @@ body {
 
 .navigation-item {
   min-height: 64px;
+  max-width: 200px;
+  min-width: 0;
 }
 
 .navigation-link {
@@ -115,8 +120,8 @@ body {
   color: inherit;
 
   display: block;
-  white-space: nowrap;
   padding: 20px 16px;
+  overflow-wrap: break-word;
 }
 
 .navigation-link:hover {
@@ -148,20 +153,14 @@ body {
 .navigation-user-list {
   display: flex;
   flex-wrap: wrap;
+  align-self: flex-start;
   max-width: 176px;
   margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.navigation-user-item {
-  min-height: 64px;
-}
-
 .navigation-user-link {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 24px;
   text-decoration: none;
   color: inherit;
 
@@ -201,15 +200,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
 
-  border-radius: 50%;
+  border-radius: 20px;
   position: absolute;
   z-index: 1;
   top: 11px;
   right: 4px;
   padding: 5px 5px 5px 4px;
+  width: max-content;
 }
 
 .header-button {
@@ -221,12 +221,14 @@ body {
   color: #ffffff;
   background-color: #756157;
 
-  min-width: 160px;
-  margin-left: 20px;
+  margin: 14px 0 14px 20px;
   border-radius: 4px;
   padding: 8px;
   text-align: center;
-  align-self: center;
+  align-self: flex-start;
+  width: 160px;
+  flex-shrink: 0;
+  overflow-wrap: break-word;
 }
 
 .header-button:hover {
@@ -300,6 +302,7 @@ body {
   color: #333333;
 
   margin: 0 auto 90px;
+  width: 657px;
 }
 
 .advantages-list {
@@ -357,7 +360,6 @@ body {
   font-weight: 700;
   line-height: 28px;
   text-transform: uppercase;
-  text-align: center;
 
   margin: 0 auto;
   width: 175px;
@@ -377,9 +379,6 @@ body {
 }
 
 .advantages-item-description {
-  font-size: 18px;
-  line-height: 21px;
-  text-align: center;
   color: #333333;
   margin: 0;
 }
@@ -390,7 +389,6 @@ body {
 
 .advantages-item-with-image .advantages-item-description {
   color: #ffffff;
-  margin: 0;
 }
 
 .advantages-image {
@@ -607,6 +605,7 @@ body {
   border: none;
   border-radius: 4px 0 0 4px;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .subscribe-field:hover {
@@ -624,7 +623,6 @@ body {
 }
 
 .subscribe-field:disabled {
-  border: none;
   color: rgba(0, 0, 0, 0.3);
   background-color: #ffffff;
 }
@@ -642,8 +640,10 @@ body {
   padding: 8px 50px;
   border: none;
   border-radius: 0 4px 4px 0;
-  flex-shrink: 0;
   cursor: pointer;
+  min-width: 232px;
+  max-width: 50%;
+  flex-shrink: 0;
 }
 
 .subscribe-button:hover {
@@ -668,7 +668,6 @@ body {
 /* Подвал */
 .page-footer {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: center;
 
@@ -745,12 +744,11 @@ body {
 .page-footer-phone {
   font-size: 40px;
   line-height: 40px;
-  text-transform: uppercase;
   text-align: center;
   text-decoration: none;
   color: #000000;
 
-  min-width: 331px;
+  width: 500px;
   margin: 5px 0 5px 0;
 }
 
@@ -838,7 +836,7 @@ body {
 .breadcrumbs-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: #ffffff;
 }
 
@@ -846,23 +844,22 @@ body {
   content: "";
   flex-shrink: 0;
   width: 7px;
-  height: 10px;
+  height: 20px;
   background-color: currentColor;
 
   mask-image: url("../images/icons/breadcrumbs-arrow.svg");
   mask-repeat: no-repeat;
   mask-position: center;
-  mask-size: contain;
+  mask-size: 7px 10px;
 
   -webkit-mask-image: url("../images/icons/breadcrumbs-arrow.svg");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
-  -webkit-mask-size: contain;
+  -webkit-mask-size: 7px 10px;
 }
 
 .breadcrumbs-link {
   font-size: 16px;
-  line-height: 21px;
   text-decoration: none;
   color: #ffffff;
 }
@@ -889,15 +886,16 @@ body {
   width: 13px;
   height: 15px;
   background-color: currentColor;
+
   mask-image: url("../images/icons/breadcrumbs-icon.svg");
   mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
+  mask-position: center 1px;
+  mask-size: 12px 12px;
 
   -webkit-mask-image: url("../images/icons/breadcrumbs-icon.svg");
   -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
+  -webkit-mask-position: center 1px;
+  -webkit-mask-size: 12px 12px;
 }
 
 /* Фильтр гостиниц */
@@ -915,6 +913,7 @@ body {
 
 .hotels-filter-group:nth-child(2) {
   margin-right: auto;
+  margin-left: 1px;
 }
 
 .hotels-filter-group-title {
@@ -939,7 +938,6 @@ body {
 }
 
 .control {
-  font-size: 18px;
   line-height: 23px;
   color: #ffffff;
 
@@ -979,19 +977,13 @@ body {
 }
 
 .control-input:focus-visible + .control-mark-checkbox {
-  border-radius: 4px;
   outline: 3px solid #83b3d3;
-}
-
-.control-input:checked + .control-mark-checkbox {
-  background-image: none;
-  position: absolute;
 }
 
 .control-input:checked + .control-mark-checkbox::after {
   content: "";
   position: absolute;
-  inset: 5px 0 5px 0;
+  inset: 5px 3px 4px 3px;
   background-color: #3f5e72;
 
   mask-image: url("../images/icons/checkbox-check.svg");
@@ -1044,9 +1036,7 @@ body {
 
 .range-control-placeholder {
   font-family: inherit;
-  font-size: inherit;
   line-height: 24px;
-  font-weight: inherit;
   color: rgba(0, 0, 0, 0.3);
   top: 12px;
   right: 20px;
@@ -1068,7 +1058,7 @@ body {
   background-color: #f2f2f2;
   border: none;
 
-  padding: 12px 20px;
+  padding: 12px 50px 12px 20px;
   width: 143px;
   appearance: textfield;
 }
@@ -1129,13 +1119,11 @@ body {
 }
 
 .price-range-toggle:focus-visible {
-  border-radius: 5px;
   outline: 3px solid #83b3d3;
   box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
 }
 
 .price-range-toggle:active {
-  border-radius: 5px;
   border: 2px solid #83b3d3;
   box-shadow: 0 7px 15px 0 rgba(0, 0, 0, 0.4);
 }
@@ -1168,7 +1156,6 @@ body {
 .hotels-filter-buttons {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   align-items: center;
   gap: 32px;
   margin-top: 56px;
@@ -1249,7 +1236,6 @@ body {
   display: flex;
   align-items: center;
   gap: 70px;
-  flex-grow: 1;
   margin-bottom: 40px;
 }
 
@@ -1262,6 +1248,7 @@ body {
 
   margin: 0;
   margin-right: auto;
+  min-width: 0;
 }
 
 .select-control {
@@ -1272,7 +1259,7 @@ body {
   background-color: #ffffff;
 
   margin: 0;
-  padding: 12px 40px 12px 18px;
+  padding: 0 40px 0 18px;
   border-radius: 4px;
   border: 2px solid #e5e5e5;
   width: 292px;
@@ -1296,9 +1283,8 @@ body {
 }
 
 .select-control:disabled {
-  border: 2px solid rgba(0, 0, 0, 0.3);
+  border-color: rgba(0, 0, 0, 0.3);
   color: rgba(0, 0, 0, 0.3);
-  filter: opacity(0.3);
   cursor: default;
 }
 
@@ -1307,7 +1293,7 @@ body {
   flex-wrap: wrap;
   flex-shrink: 0;
   gap: 8px;
-  min-width: 160px;
+  max-width: 216px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1321,7 +1307,9 @@ body {
   width: 48px;
   height: 48px;
 
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   border-radius: 4px;
   border: 2px solid #e5e5e5;
@@ -1332,24 +1320,21 @@ body {
 }
 
 .view-button:hover {
-  border: 2px solid #000000;
+  border-color: #000000;
 }
 
 .view-button:focus-visible {
-  border: 2px solid #68a2ca;
+  border-color: #68a2ca;
   outline: none;
 }
 
 .view-button:active {
-  border: 2px solid #000000;
+  border-color: #000000;
 }
 
 .view-button-icon {
   display: block;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  flex-shrink: 0;
 }
 
 /* Каталог гостиниц */
@@ -1371,10 +1356,11 @@ body {
 
   display: grid;
   align-items: center;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: subgrid;
   grid-row: span 5;
   gap: 16px 20px;
+  min-width: 0;
 }
 
 .hotel-card-image-link {
@@ -1400,15 +1386,18 @@ body {
 }
 
 .hotel-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+
   align-self: start;
   margin: 0;
   grid-column: 1 / -1;
 }
 
 .hotel-card-title-link {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 28px;
+  display: block;
+  font: inherit;
   text-decoration: none;
   color: #000000;
 }
@@ -1426,16 +1415,12 @@ body {
 }
 
 .hotel-card-type {
-  font-size: 18px;
-  line-height: 21px;
   color: #333333;
 
   margin: 0;
 }
 
 .hotel-card-price {
-  font-size: 18px;
-  line-height: 21px;
   color: #333333;
 
   margin: 0;
@@ -1454,7 +1439,7 @@ body {
   background-color: #756157;
 
   align-content: center;
-  padding: 8px 0;
+  padding: 8px 10px;
   border-radius: 4px;
 }
 
@@ -1514,10 +1499,6 @@ body {
 
 .favorite-button-active:focus-visible {
   background-color: #6c9e42;
-}
-
-.favorite-button-active:active {
-  color: rgba(255, 255, 255, 0.3);
 }
 
 .favorite-button-active:disabled {
@@ -1582,10 +1563,6 @@ body {
   padding: 40px 0 0;
 }
 
-.pagination-item {
-  margin: 0;
-}
-
 .pagination-link {
   font-size: 20px;
   font-weight: 700;
@@ -1599,7 +1576,6 @@ body {
   justify-content: center;
   align-items: center;
   min-width: 60px;
-  margin: 0;
   padding: 12px 8px;
   border-radius: 4px;
 }
@@ -1671,9 +1647,6 @@ body {
   position: absolute;
   top: 64px;
   right: 52px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 52px;
   height: 52px;
   padding: 0;
@@ -1721,6 +1694,8 @@ body {
   font-weight: 700;
   line-height: 24px;
   text-transform: capitalize;
+  max-width: 100px;
+  overflow-wrap: anywhere;
 }
 
 .modal-form-control {
@@ -1731,13 +1706,12 @@ body {
   font-family: inherit;
   color: inherit;
   font-size: 18px;
-  font-style: normal;
   font-weight: 700;
   line-height: 24px;
   border-radius: 4px;
   background-color: #f2f2f2;
   width: 100%;
-  padding: 12px 20px;
+  padding: 12px 50px 12px 20px;
   border-style: none;
   margin-bottom: 4px;
 }
@@ -1814,7 +1788,6 @@ body {
   font-family: inherit;
   color: #333333;
   font-size: 16px;
-  line-height: 21px;
   margin: 0 20px;
 }
 
@@ -1826,12 +1799,14 @@ body {
   display: flex;
   justify-content: space-between;
   grid-column: 1 / -1;
+  gap: 20px;
 }
 
 .modal-guests-field {
   display: flex;
   align-items: center;
   gap: 46px;
+  min-width: 0;
 }
 
 .modal-counter {
@@ -1906,7 +1881,6 @@ body {
   font-family: inherit;
   color: inherit;
   font-size: 18px;
-  font-style: normal;
   font-weight: 700;
   line-height: 20px;
   border-style: none;
@@ -1942,6 +1916,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .modal-info {
@@ -1979,7 +1954,6 @@ body {
 .modal-tooltip {
   font-family: inherit;
   font-size: 16px;
-  font-weight: 400;
   line-height: 20px;
   color: #ffffff;
 

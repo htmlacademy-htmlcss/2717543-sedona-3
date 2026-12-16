@@ -167,20 +167,18 @@
       <!-- Для отображения модального окна - ниже удалить класс "modal-container-hidden" -->
       <div class="modal-container modal-container-hidden">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-          <button class="modal-close-button" type="button">
-            <span class="visually-hidden">Закрыть окно</span>
-          </button>
           <section class="modal-content">
             <h2 class="modal-title" id="modal-title">Поиск гостиницы в Седоне</h2>
             <form class="modal-form" action="https://echo.htmlacademy.ru/" method="post">
               <label class="modal-form-label" for="arrival-date">Дата заезда:</label>
               <div class="modal-form-control">
                 <input class="modal-form-input" type="text" id="arrival-date" name="arrival-date" value="27 апреля 2020"
-                  placeholder="Укажите дату" required>
+                  placeholder="Укажите дату" aria-invalid="true"
+                  aria-describedby="arrival-date-error" required>
                 <button class="modal-calendar-button" type="button" aria-label="Выбрать дату заезда">
                   <span class="modal-calendar-icon" aria-hidden="true"></span>
                 </button>
-                <p class="modal-form-message modal-form-message-error">Мы не можем отправить вас в прошлое.</p>
+                <p class="modal-form-message modal-form-message-error" id="arrival-date-error">Мы не можем отправить вас в прошлое.</p>
               </div>
 
               <label class="modal-form-label" for="departure-date">Дата выезда:</label>
@@ -238,6 +236,9 @@
               <button class="modal-submit-button" type="submit">Найти</button>
             </form>
           </section>
+          <button class="modal-close-button" type="button">
+            <span class="visually-hidden">Закрыть окно</span>
+          </button>
         </div>
       </div>
     </div>
