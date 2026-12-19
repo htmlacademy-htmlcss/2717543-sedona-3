@@ -44,6 +44,11 @@ body {
   box-sizing: border-box;
 }
 
+img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -315,6 +320,18 @@ body {
   grid-auto-rows: minmax(385px, auto);
 }
 
+.advantages-list:not(
+  :has(> :nth-child(3 of .advantages-item:not(.advantages-item-with-image)))
+) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.advantages-list:not(
+  :has(> :nth-child(2 of .advantages-item:not(.advantages-item-with-image)))
+) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .advantages-item {
   background-color: #83b3d333;
   padding: 103px 85px;
@@ -353,6 +370,10 @@ body {
 
 .advantages-item-with-image:last-child .advantages-item-content {
   grid-column: 2;
+}
+
+.advantages-item-with-image .advantages-item-content:only-child {
+  grid-column: 1 / -1;
 }
 
 .advantages-item-title {
@@ -432,8 +453,8 @@ body {
 
 .recommendations-list {
   display: grid;
-  grid-template-columns: repeat(3, 400px);
-  grid-template-rows: minmax(385px, auto);
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-auto-rows: minmax(385px, auto);
   margin: 0;
   padding: 0;
 }
