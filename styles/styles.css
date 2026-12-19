@@ -74,7 +74,7 @@ img {
 .header-logo {
   margin-right: 30px;
   height: 64px;
-  width: 138px;
+  width: 140px;
   flex-shrink: 0;
 }
 
@@ -149,7 +149,7 @@ img {
   content: "";
   position: absolute;
   right: 16px;
-  bottom: -1px;
+  bottom: 0;
   left: 16px;
   height: 2px;
   background-color: #756257;
@@ -286,7 +286,7 @@ img {
 
 /* Блок преимуществ */
 .advantages-intro {
-  padding-top: 69px;
+  padding-top: 70px;
 }
 
 .advantages-slogan {
@@ -307,7 +307,7 @@ img {
   color: #333333;
 
   margin: 0 auto 90px;
-  width: 657px;
+  max-width: 690px;
 }
 
 .advantages-list {
@@ -315,26 +315,17 @@ img {
   margin: 0;
   list-style: none;
 
-  display: grid;
-  grid-template-columns: repeat(3, 400px);
-  grid-auto-rows: minmax(385px, auto);
-}
-
-.advantages-list:not(
-  :has(> :nth-child(3 of .advantages-item:not(.advantages-item-with-image)))
-) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.advantages-list:not(
-  :has(> :nth-child(2 of .advantages-item:not(.advantages-item-with-image)))
-) {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .advantages-item {
   background-color: #83b3d333;
   padding: 103px 85px;
+
+  flex: 1 1 400px;
+  min-width: 0;
+  min-height: 385px;
 
   display: flex;
   flex-direction: column;
@@ -350,8 +341,8 @@ img {
 .advantages-item-with-image {
   background-color: #82b3d3;
 
+  flex: 0 0 100%;
   display: grid;
-  grid-column: 1 / -1;
   grid-template-columns: 400px 1fr;
   padding: 0;
 }
@@ -936,7 +927,6 @@ img {
 
 .hotels-filter-group:nth-child(2) {
   margin-right: auto;
-  margin-left: 1px;
 }
 
 .hotels-filter-group-title {
@@ -1259,7 +1249,7 @@ img {
   display: flex;
   align-items: center;
   gap: 70px;
-  margin-bottom: 39px;
+  margin-bottom: 40px;
 }
 
 .hotels-catalog-title {
@@ -1282,7 +1272,7 @@ img {
   background-color: #ffffff;
 
   margin: 0;
-  padding: 0 40px 0 18px;
+  padding: 0 40px 0 20px;
   border-radius: 4px;
   border: 2px solid #e5e5e5;
   width: 292px;
@@ -1293,7 +1283,7 @@ img {
   appearance: none;
   background-image: url("../images/icons/control-arrow.svg");
   background-repeat: no-repeat;
-  background-position: right 18px center;
+  background-position: right 20px center;
 }
 
 .select-control:hover {
@@ -1373,9 +1363,9 @@ img {
 }
 
 .hotel-card {
-  padding: 20px;
+  padding: 19px;
+  border: 1px solid #e5e5e5;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1px #e5e5e5;
 
   display: grid;
   align-items: center;
@@ -1719,7 +1709,7 @@ img {
   font-weight: 700;
   line-height: 24px;
   text-transform: capitalize;
-  max-width: 100px;
+  max-width: 120px;
   overflow-wrap: anywhere;
 }
 
@@ -1830,7 +1820,7 @@ img {
 .modal-guests-field {
   display: flex;
   align-items: center;
-  gap: 46px;
+  gap: 44px;
   min-width: 0;
 }
 
