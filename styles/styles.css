@@ -1820,7 +1820,7 @@ img {
 .modal-guests-field {
   display: flex;
   align-items: center;
-  gap: 44px;
+  gap: 46px;
   min-width: 0;
 }
 
@@ -1979,7 +1979,7 @@ img {
   transform: translateX(-50%);
   z-index: 1;
   width: 256px;
-  padding: 15px 18px 18px 22px;
+  padding: 20px 18px 23px 22px;
   background-color: #333333;
   border-radius: 10px;
   box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.3);
